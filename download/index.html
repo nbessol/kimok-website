@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.png" />
+    <title>Télécharger Kimok</title>
+    <style>
+      body {
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        margin: 0;
+        background: #ecf7f8;
+        color: #112233;
+        font-family: system-ui, sans-serif;
+        text-align: center;
+      }
+
+      main {
+        padding: 24px;
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      a {
+        padding: 12px 20px;
+        border-radius: 12px;
+        background: #112233;
+        color: white;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Télécharger Kimok</h1>
+      <nav aria-label="Boutiques d’applications">
+        <a id="ios" href="https://apps.apple.com/fr/app/kimok/id6791213600">App Store</a>
+        <a id="android" href="https://play.google.com/store/apps/details?id=com.kimok.app&amp;hl=fr">Google Play</a>
+      </nav>
+    </main>
+    <script>
+      const { userAgent, platform, maxTouchPoints, userAgentData } = navigator;
+      const isAndroid = userAgentData?.platform === 'Android' || /Android/i.test(userAgent);
+      const isIOS = /iPhone|iPad|iPod/i.test(userAgent)
+        || (platform === 'MacIntel' && maxTouchPoints > 1);
+      const store = isAndroid ? 'android' : isIOS ? 'ios' : null;
+
+      if (store) window.location.replace(document.getElementById(store).href);
+    </script>
+  </body>
+</html>
